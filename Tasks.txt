@@ -1,0 +1,166 @@
+//Task1
+
+public Text goldText, crystalText, foodText, woodText, ironText;
+
+void UpdateResource(Text targetText, int amount)
+{
+    targetText.text = "Amount: " + amount.ToString();
+}
+
+//Task2
+
+void PlaySFX(AudioClip clip)
+{
+    AudioSource audio = GetComponent<AudioSource>();
+
+    audio.pitch = Random.Range(0.9f, 1.1f);
+
+    audio.clip = clip;
+    audio.Play();
+}
+
+void Jump()
+{
+    PlaySFX(jumpSound);
+    rb.velocity = Vector2.up * jumpForce;
+}
+
+void Shoot()
+{
+    PlaySFX(shootSound);
+    Instantiate(bullet);
+}
+
+//Task3
+
+bool isInvulnerable = false;
+
+void TakeDamage(int amount)
+{
+    if (isInvulnerable) return;
+
+    health -= amount;
+
+    if (health < 0) health = 0;
+
+    Debug.Log("Current Health: " + health);
+}
+
+//Task4
+
+void SpawnEnemy(GameObject enemyPrefab)
+{
+    Vector3 spawnPos = transform.position + new Vector3(0, 1, 0);
+
+    Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+
+    PlaySpawnParticle(spawnPos);
+}
+
+//Task5
+
+public float mapLimitX = 100f;
+
+void MoveRight()
+{
+    if (transform.position.x < mapLimitX)
+    {
+        transform.Translate(Vector3.right * speed * Time.deltaTime);
+    }
+}
+
+void MoveLeft()
+{
+    if (transform.position.x > -mapLimitX)
+    {
+        transform.Translate(Vector3.left * speed * Time.deltaTime);
+    }
+}
+
+//Task6
+
+public class Potion : MonoBehaviour
+{
+    [SerializeField] protected int power = 10;
+    [SerializeField] private string description;
+
+    public virtual void Consume(Player player)
+    {
+        // Base logic for all potions
+    }
+}
+
+public class HealthPotion : Potion
+{
+    public override void Consume(Player player)
+    {
+        player.Heal(power);
+        Destroy(gameObject); 
+    }
+}
+
+//Task7
+
+public class CollectibleDot : MonoBehaviour
+{
+    [SerializeField] private int pointValue = 10;
+
+    public void Collect(Player player)
+    {
+        player.AddScore(pointValue);
+        Destroy(gameObject);
+    }
+}
+
+//Task8
+
+public class Spaceship : MonoBehaviour
+{
+    [SerializeField] private float moveSpeed = 5f;
+
+    public void MoveHorizontal(float input)
+    {
+        transform.Translate(Vector3.right * input * moveSpeed * Time.deltaTime);
+    }
+}
+
+//Task9
+
+public class PlayerStats
+{
+    public float jumpForce = 5f;
+}
+
+//Task10
+
+public interface IWeapon
+{
+    void Fire();
+    void Reload();
+}
+
+public interface IModdable
+{
+    void AttachSilencer();
+}
+
+public class Pistol : IWeapon
+{
+    public void Fire() { /* atış mermisi */ }
+    public void Reload() { /* mag değişti */ }
+}
+
+//Task11
+
+public bool IsPlayerDead()
+{
+    return health <= 0;
+}
+
+//Task12
+
+List<int> startingLevels = new List<int> { 1, 2, 3 };
+
+void Start()
+{
+}
